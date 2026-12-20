@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Calculator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Cloud Calculator</h1>
+        <p>Cloud-Based Arithmetic Application</p>
+    </header>
+
+    <main class="container">
+
+        <div class="calculator">
+
+            <h2>Perform Calculation</h2>
+
+            <form method="POST">
+
+                <label>First Number</label>
+
+                <input type="number"
+                       name="num1"
+                       step="any"
+                       value="{{ num1 }}"
+                       placeholder="Enter first number"
+                       required>
+
+                <label>Second Number</label>
+
+                <input type="number"
+                       name="num2"
+                       step="any"
+                       value="{{ num2 }}"
+                       placeholder="Enter second number"
+                       required>
+
+                <label>Select Operation</label>
+
+                <select name="operation">
+
+                    <option value="add"
+                        {% if operation == 'add' %}selected{% endif %}>
+                        Addition (+)
+                    </option>
+
+                    <option value="subtract"
+                        {% if operation == 'subtract' %}selected{% endif %}>
+                        Subtraction (-)
+                    </option>
+
+                    <option value="multiply"
+                        {% if operation == 'multiply' %}selected{% endif %}>
+                        Multiplication (×)
+                    </option>
+
+                    <option value="divide"
+                        {% if operation == 'divide' %}selected{% endif %}>
+                        Division (÷)
+                    </option>
+
+                    <option value="modulus"
+                        {% if operation == 'modulus' %}selected{% endif %}>
+                        Modulus (%)
+                    </option>
+
+                    <option value="power"
+                        {% if operation == 'power' %}selected{% endif %}>
+                        Exponentiation (^)
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Calculate Result
+                </button>
+
+                <a class="reset" href="/">Clear</a>
+
+            </form>
+
+            {% if result is not none %}
+
+            <div class="result">
+                <h3>Calculation Result</h3>
+                <h1>{{ result }}</h1>
+            </div>
+
+            {% endif %}
+
+            {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        Cloud Technology Lab | Python Flask Calculator
+    </footer>
+
+</body>
+</html>
